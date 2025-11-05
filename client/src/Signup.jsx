@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./App.css";
 
 function Signup({ setIsLoggedIn }) {
-  const [fullName, setFullName] = useState("");
+  const [full_name, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -12,19 +12,19 @@ function Signup({ setIsLoggedIn }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
     try {
-      // Use relative path for API requests
-      const res = await fetch("/api/signup", {
+      const res = await fetch("http://localhost:3000/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ full_name: fullName, email, username, password }),
+        body: JSON.stringify({ full_name, email, username, password }),
       });
       const data = await res.json();
       if (data.success) {
         setIsLoggedIn(true);
-        navigate("/donor-register");
+        navigate("/register-donor");
       } else {
-        setError(data.message || "Signup failed!");
+        setError(data.error || "Signup failed!");
       }
     } catch {
       setError("Network error!");
@@ -33,17 +33,41 @@ function Signup({ setIsLoggedIn }) {
 
   return (
     <div className="centered-container">
-      <h2>Signup</h2>
+      <h2 style={{color:"#B80000"}}>Register as Donor</h2>
       <form onSubmit={handleSubmit}>
-        <input type="text" placeholder="Full Name" value={fullName} onChange={e=>setFullName(e.target.value)} required />
-        <input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} required />
-        <input type="text" placeholder="Username" value={username} onChange={e=>setUsername(e.target.value)} required />
-        <input type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} required />
-        <button type="submit">Signup</button>
+        <input
+          type="text"
+          placeholder="Full Name"
+          value={full_name}
+          onChange={e => setFullName(e.target.value)}
+          required
+        />
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          required
+        />
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={e => setUsername(e.target.value)}
+          required
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+          required
+        />
+        <button type="submit" className="blood-btn">Signup</button>
       </form>
-      <p>
-        Already have an account?
-        <a href="#" onClick={e=>{e.preventDefault();navigate("/login")}}>Login</a>
+      <p style={{marginTop:10}}>
+        Already registered?{" "}
+        <a href="#" onClick={e=>{e.preventDefault();navigate("/login")}} style={{color:"#B80000"}}>Login</a>
       </p>
       {error && <div className="error-msg">{error}</div>}
     </div>
